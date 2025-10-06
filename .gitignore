@@ -1,0 +1,13 @@
+#Compiled object files
+*.o
+*.out
+*.exe
+*.gch
+
+#Backup files
+*~
+*.swp
+*.swo
+
+#Build folder
+/build/
