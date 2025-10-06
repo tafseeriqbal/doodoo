@@ -1,82 +1,100 @@
-#doodoo
+# doodoo
 
 A minimal, fast terminal-based TODO manager that integrates seamlessly with org-mode.
 
-##Features
+## Features
 
-    Quick task entry - Add tasks from the command line in seconds
-    Interactive calendar - Visual date picker built with ncurses (no external dependencies)
-    Org-mode integration - Stores tasks in standard org-mode format
-    Deadline & Schedule support - Distinguishes between deadlines and scheduled dates
-    Configurable - Point to any org file on your system
-    Lightweight - Pure C++, minimal dependencies
+- **Quick task entry** - Add tasks from the command line in seconds
+- **Interactive calendar** - Visual date picker built with ncurses (no external dependencies)
+- **Org-mode integration** - Stores tasks in standard org-mode format
+- **Deadline & Schedule support** - Distinguishes between deadlines and scheduled dates
+- **Configurable** - Point to any org file on your system
+- **Lightweight** - Pure C++, minimal dependencies
 
-##Why doodoo?
+## Why doodoo?
 
 Built out of frustration with slow, overcomplicated TODO apps. If you live in the terminal and use org-mode, this is for you.
 
-#Requirements
+## Requirements
 
-    Linux
-    ncurses library
-    C++17 compiler (g++)
+- Linux
+- ncurses library
+- C++17 compiler (g++)
 
-##Installation
+## Installation
 
-###Install dependencies
+### Install dependencies
 
-####Arch/LARBS:
-
+**Arch/LARBS:**
+```bash
 sudo pacman -S ncurses
+```
 
-####Debian/Ubuntu:
-
+**Debian/Ubuntu:**
+```bash
 sudo apt install libncurses5-dev libncurses-dev
+```
 
-###Build and install
+### Build and install
 
+```bash
 git clone https://github.com/tafseeriqbal/doodoo.git
 cd doodoo
 make
 sudo make install
+```
 
-This installs the binary to /usr/local/bin/doodoo.
+This installs the binary to `/usr/local/bin/doodoo`.
 
-#Configuration
+## Configuration
 
 On first use, set your org file location:
 
+```bash
 doodoo --config ~/org/inbox/todos.org
+```
 
-This creates a config file at ~/.config/doodoo/config.
+This creates a config file at `~/.config/doodoo/config`.
 
-#Usage
-##Add a simple task
+## Usage
 
+### Add a simple task
+
+```bash
 doodoo "clean dishes"
+```
 
-##Add a task with a deadline
+### Add a task with a deadline
 
+```bash
 doodoo "finish project" --deadline
+```
 
 A calendar will pop up. Navigate with arrow keys, press Enter to select.
 
-##Add a scheduled task
+### Add a scheduled task
 
+```bash
 doodoo "start learning rust" --schedule
+```
 
-##View all tasks
+### View all tasks
 
+```bash
 doodoo --view
+```
 
-##Get help
+### Get help
 
+```bash
 doodoo --help
+```
 
-#Org-Mode Format
+## Org-Mode Format
 
 Tasks are stored in standard org-mode format:
 
+```org
 * TODO clean dishes
 
 * TODO finish project
@@ -84,11 +102,13 @@ Tasks are stored in standard org-mode format:
 
 * TODO start learning rust
   SCHEDULED: <2025-10-20 Mon>
+```
 
 This means you can edit your tasks in any org-mode compatible editor (Emacs, Neovim with org plugins, etc.).
 
-#Project Structure
+## Project Structure
 
+```
 doodoo/
 ├── src/
 │   ├── todo.cpp      # Main CLI logic
@@ -96,28 +116,32 @@ doodoo/
 │   └── calendar.h    # Calendar header
 ├── Makefile
 └── README.md
+```
 
-#Development
+## Development
 
 Built as a learning project to explore:
+- C++ systems programming
+- ncurses TUI development
+- Linux file I/O and configuration
+- CLI tool design
 
-    C++ systems programming
-    ncurses TUI development
-    Linux file I/O and configuration
-    CLI tool design
+## Future Ideas
 
-#Future Ideas
+- Mark tasks as complete
+- Filter/search tasks
+- Priority levels
+- Recurring tasks
+- Export to different formats
 
-    [ ] Mark tasks as complete
-    [ ] Filter/search tasks
-    [ ] Priority levels
-    [ ] Recurring tasks
-    [ ] Export to different formats
-
-#License
+## License
 
 MIT License - do whatever you want with it.
 
-#Contributing
+## Contributing
 
 This is a personal learning project, but if you find it useful and want to contribute, feel free to open issues or PRs.
+
+---
+
+**Author:** [tafseeriqbal](https://github.com/tafseeriqbal)
