@@ -25,7 +25,7 @@ Built out of frustration with slow, overcomplicated TODO apps. If you live in th
 
 ### Install dependencies
 
-**Arch/LARBS:**
+**Arch**
 ```bash
 sudo pacman -S ncurses
 ```
@@ -77,6 +77,8 @@ A calendar will pop up. Navigate with arrow keys, press Enter to select.
 ```bash
 doodoo "start learning rust" --schedule
 ```
+
+A calendar will pop up. Navigate with arrow keys, press Enter to select.
 
 ### View all tasks
 
