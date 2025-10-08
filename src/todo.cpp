@@ -158,8 +158,8 @@ int main(int argc, char* argv[]) {
         return 0;
       }
 
-      file << " SCHEDULED: " << scheduledDate << "\n";
-      file << " DEADLINE: " << deadlineDate << "\n";
+      file << "  SCHEDULED: " << scheduledDate << "\n";
+      file << "  DEADLINE: " << deadlineDate << "\n";
     } else {
       std::string date = selectDate();
       if (date.empty()) {
