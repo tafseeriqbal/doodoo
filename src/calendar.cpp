@@ -5,8 +5,13 @@
 #include <iostream>
 #include <sstream>
 
-void draw_calendar(int year, int month, int selectedDay) {
+void draw_calendar(int year, int month, int selectedDay,
+                   const std::string& title = "") {
   clear();
+
+  if (!title.empty()) {
+    mvprintw(0, 5, "%s", title.c_str());
+  }
 
   std::tm firstDay = {};
   firstDay.tm_year = year - 1900;
@@ -51,10 +56,13 @@ void draw_calendar(int year, int month, int selectedDay) {
 
   mvprintw(3, 5, "Su Mo Tu We Th Fr Sa");
 
+  mvprintw(row + 2, 5,
+           "'p' prev month, 'n' next month, Enter to select, 'q' to cancel");
+
   refresh();
 }
 
-std::string selectDate() {
+std::string selectDate(const std::string& title) {
   initscr();
   curs_set(0);
   keypad(stdscr, TRUE);
@@ -78,7 +86,7 @@ std::string selectDate() {
   bool done = false;
 
   while (!done) {
-    draw_calendar(year, month, selectedDay);
+    draw_calendar(year, month, selectedDay, title);
 
     int ch = getch();
 
@@ -103,6 +111,42 @@ std::string selectDate() {
     if (ch == KEY_DOWN) {
       if ((selectedDay + 7) <= daysInMonth) {
         selectedDay = selectedDay + 7;
+      }
+    }
+
+    if (ch == 'n' || ch == 'N') {
+      month++;
+      if (month > 11) {
+        month = 0;
+        year++;
+      }
+
+      lastDay.tm_year = year - 1900;
+      lastDay.tm_mon = month + 1;
+      lastDay.tm_mday = 0;
+      std::mktime(&lastDay);
+      daysInMonth = lastDay.tm_mday;
+
+      if (selectedDay > daysInMonth) {
+        selectedDay = daysInMonth;
+      }
+    }
+
+    if (ch == 'p' || ch == 'P') {
+      month--;
+      if (month < 0) {
+        month = 11;
+        year--;
+      }
+
+      lastDay.tm_year = year - 1900;
+      lastDay.tm_mon = month + 1;
+      lastDay.tm_mday = 0;
+      std::mktime(&lastDay);
+      daysInMonth = lastDay.tm_mday;
+
+      if (selectedDay > daysInMonth) {
+        selectedDay = daysInMonth;
       }
     }
 

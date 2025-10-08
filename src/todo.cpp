@@ -2,6 +2,7 @@
 #include <cstdlib>
 #include <fstream>
 #include <iostream>
+#include <string>
 
 #include "calendar.h"
 
@@ -48,16 +49,23 @@ void showHelp() {
       << "  doodoo <task> --deadline    Add a task with a DEADLINE date\n";
   std::cout
       << "  doodoo <task> --schedule    Add a task with a SCHEDULED date\n";
+  std::cout << "  doodoo <task> --both        Add a task with SCHEDULED and "
+               "DEADLINE\n";
   std::cout
       << "  doodoo --view               View all tasks in ncurses window\n";
+  std::cout << "  doodoo --list		      List all tasks\n";
+  std::cout << "  doodoo --done <n>           Mark task as DONE\n";
   std::cout << "  doodoo --config <path>      Configure your Org file path\n";
   std::cout << "  doodoo --help               Show this help menu\n";
   std::cout << "\nExamples:\n";
   std::cout << "  doodoo \"Buy groceries\"\n";
   std::cout << "  doodoo \"Finish project report\" --deadline\n";
   std::cout << "  doodoo \"Gym session\" --schedule\n";
+  std::cout << "  doodoo \"Write essay\" --both\n";
   std::cout << "  doodoo --config ~/tasks.org\n";
   std::cout << "  doodoo --view\n";
+  std::cout << "  doodoo --list\n";
+  std::cout << "  doodoo --done 2\n";
 }
 
 int main(int argc, char* argv[]) {
@@ -72,8 +80,23 @@ int main(int argc, char* argv[]) {
     return 0;
   }
 
+  if (argc == 3 && std::string(argv[1]) == "--done") {
+    int taskNum = std::atoi(argv[2]);
+    if (taskNum <= 0) {
+      std::cerr << "Invalid task number\n";
+      return 1;
+    }
+    markTaskDone(taskNum);
+    return 0;
+  }
+
   if (argc == 2 && std::string(argv[1]) == "--view") {
     viewTodos();
+    return 0;
+  }
+
+  if (argc == 2 && std::string(argv[1]) == "--list") {
+    listTodos();
     return 0;
   }
 
@@ -84,7 +107,8 @@ int main(int argc, char* argv[]) {
 
   // Handle task creation
   std::string lastArg = argv[argc - 1];
-  bool hasFlag = (lastArg == "--deadline" || lastArg == "--schedule");
+  bool hasFlag = (lastArg == "--deadline" || lastArg == "--schedule" ||
+                  lastArg == "--both");
   int endIndex = hasFlag ? argc - 1 : argc;
 
   // Build task string from arguments
@@ -121,17 +145,32 @@ int main(int argc, char* argv[]) {
 
   // Handle date selection for deadline/schedule
   if (hasFlag) {
-    std::string date = selectDate();
+    if (lastArg == "--both") {
+      std::string scheduledDate = selectDate("Select SCHEDULED date:");
+      if (scheduledDate.empty()) {
+        std::cout << "Task cancelled\n";
+        return 0;
+      }
 
-    if (date.empty()) {
-      std::cout << "Task cancelled\n";
-      return 0;
-    }
+      std::string deadlineDate = selectDate("Select DEADLINE date:");
+      if (deadlineDate.empty()) {
+        std::cout << "Task cancelled\n";
+        return 0;
+      }
 
-    if (lastArg == "--deadline") {
-      file << "  DEADLINE: " << date << "\n";
-    } else if (lastArg == "--schedule") {
-      file << "  SCHEDULED: " << date << "\n";
+      file << " SCHEDULED: " << scheduledDate << "\n";
+      file << " DEADLINE: " << deadlineDate << "\n";
+    } else {
+      std::string date = selectDate();
+      if (date.empty()) {
+        std::cout << "Task cancelled\n";
+        return 0;
+      }
+      if (lastArg == "--deadline") {
+        file << "  DEADLINE: " << date << "\n";
+      } else if (lastArg == "--schedule") {
+        file << "  SCHEDULED: " << date << "\n";
+      }
     }
   }
 

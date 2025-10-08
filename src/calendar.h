@@ -2,7 +2,10 @@
 #define CALENDAR_H
 #include <string>
 
-std::string selectDate();
+std::string selectDate(const std::string& title = "");
 void viewTodos();
+void listTodos();
+void markTaskDone(int taskNumber);
+
 #endif
 
